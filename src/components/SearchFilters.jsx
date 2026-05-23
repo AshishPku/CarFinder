@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Search, Filter, X } from "lucide-react";
+import { Search, SlidersHorizontal, X } from "lucide-react";
 
 export default function SearchFilters({
   filters,
@@ -35,53 +35,60 @@ export default function SearchFilters({
     return Object.values(filters).some((value) => value !== "");
   };
 
+  const activeCount = Object.values(filters).filter((v) => v !== "").length;
+
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-5 border border-gray-100 dark:border-gray-700">
+    <div className="glass-card rounded-2xl p-5">
       <div className="relative">
         <Search
-          className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
-          size={20}
+          className="absolute left-4 top-1/2 transform -translate-y-1/2 text-surface-300 dark:text-surface-700"
+          size={18}
         />
         <input
           type="text"
           placeholder="Search by brand or model..."
           value={filters.search}
           onChange={handleSearchChange}
-          className="w-full pl-10 pr-4 py-3 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500 dark:bg-gray-700 dark:text-white transition-all"
+          className="w-full pl-11 pr-4 py-3.5 bg-surface-50/80 dark:bg-white/[0.03] border border-surface-200/60 dark:border-white/5 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500/50 dark:text-white text-sm placeholder:text-surface-300 dark:placeholder:text-surface-700 transition-all"
         />
       </div>
 
       <div className="mt-4 flex justify-between items-center">
         <button
           onClick={() => setShowFilters(!showFilters)}
-          className="flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium"
+          className="flex items-center gap-2 text-sm font-semibold text-surface-700 dark:text-surface-300 hover:text-primary-500 dark:hover:text-primary-400 transition-colors"
         >
-          <Filter size={18} />
-          <span>{showFilters ? "Hide Filters" : "Show Filters"}</span>
+          <SlidersHorizontal size={16} />
+          <span>{showFilters ? "Hide Filters" : "Filters"}</span>
+          {activeCount > 0 && (
+            <span className="ml-1 px-2 py-0.5 bg-primary-500 text-white text-[10px] font-bold rounded-full">
+              {activeCount}
+            </span>
+          )}
         </button>
 
         {hasActiveFilters() && (
           <button
             onClick={clearFilters}
-            className="flex items-center gap-2 text-rose-600 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-300 transition-colors font-medium"
+            className="flex items-center gap-1.5 text-xs font-semibold text-primary-500 hover:text-primary-600 transition-colors"
           >
-            <X size={18} />
-            <span>Clear Filters</span>
+            <X size={14} />
+            <span>Clear All</span>
           </button>
         )}
       </div>
 
       {showFilters && (
-        <div className="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 animate-fadeIn">
+        <div className="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 animate-fadeIn">
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label className="block text-xs font-semibold text-surface-700 dark:text-surface-300 mb-1.5 uppercase tracking-wider">
               Brand
             </label>
             <select
               name="brand"
               value={filters.brand}
               onChange={handleFilterChange}
-              className="w-full p-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500 dark:bg-gray-700 dark:text-white"
+              className="w-full p-2.5 bg-surface-50/80 dark:bg-white/[0.03] border border-surface-200/60 dark:border-white/5 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500/50 dark:text-white text-sm"
             >
               <option value="">All Brands</option>
               {brands.map((brand) => (
@@ -93,14 +100,14 @@ export default function SearchFilters({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label className="block text-xs font-semibold text-surface-700 dark:text-surface-300 mb-1.5 uppercase tracking-wider">
               Fuel Type
             </label>
             <select
               name="fuelType"
               value={filters.fuelType}
               onChange={handleFilterChange}
-              className="w-full p-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500 dark:bg-gray-700 dark:text-white"
+              className="w-full p-2.5 bg-surface-50/80 dark:bg-white/[0.03] border border-surface-200/60 dark:border-white/5 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500/50 dark:text-white text-sm"
             >
               <option value="">All Fuel Types</option>
               {fuelTypes.map((type) => (
@@ -112,14 +119,14 @@ export default function SearchFilters({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Seating Capacity
+            <label className="block text-xs font-semibold text-surface-700 dark:text-surface-300 mb-1.5 uppercase tracking-wider">
+              Seating
             </label>
             <select
               name="seatingCapacity"
               value={filters.seatingCapacity}
               onChange={handleFilterChange}
-              className="w-full p-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500 dark:bg-gray-700 dark:text-white"
+              className="w-full p-2.5 bg-surface-50/80 dark:bg-white/[0.03] border border-surface-200/60 dark:border-white/5 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500/50 dark:text-white text-sm"
             >
               <option value="">Any Capacity</option>
               <option value="2">2+ Seats</option>
@@ -130,30 +137,30 @@ export default function SearchFilters({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label className="block text-xs font-semibold text-surface-700 dark:text-surface-300 mb-1.5 uppercase tracking-wider">
               Min Price
             </label>
             <input
               type="number"
               name="minPrice"
-              placeholder="Min $"
+              placeholder="$0"
               value={filters.minPrice}
               onChange={handleFilterChange}
-              className="w-full p-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500 dark:bg-gray-700 dark:text-white"
+              className="w-full p-2.5 bg-surface-50/80 dark:bg-white/[0.03] border border-surface-200/60 dark:border-white/5 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500/50 dark:text-white text-sm placeholder:text-surface-300 dark:placeholder:text-surface-700"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            <label className="block text-xs font-semibold text-surface-700 dark:text-surface-300 mb-1.5 uppercase tracking-wider">
               Max Price
             </label>
             <input
               type="number"
               name="maxPrice"
-              placeholder="Max $"
+              placeholder="No limit"
               value={filters.maxPrice}
               onChange={handleFilterChange}
-              className="w-full p-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500 dark:bg-gray-700 dark:text-white"
+              className="w-full p-2.5 bg-surface-50/80 dark:bg-white/[0.03] border border-surface-200/60 dark:border-white/5 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500/50 dark:text-white text-sm placeholder:text-surface-300 dark:placeholder:text-surface-700"
             />
           </div>
         </div>
